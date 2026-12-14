@@ -16,6 +16,7 @@ mod config;
 mod task;
 mod timer;
 mod mm;
+mod sync;
 
 #[macro_use]
 extern crate bitflags;
