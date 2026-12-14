@@ -1,19 +1,22 @@
 mod heap_allocator;
-mod page_table;
-
-use page_table::{PTEFlags};
-pub use page_table::{PageTableEntry};
 
 mod address;
-mod frame_allocator;
-
 use address::{VPNRange, StepByOne};
 pub use address::{PhysAddr, VirtAddr, PhysPageNum, VirtPageNum};
+
+mod frame_allocator;
 pub use frame_allocator::{FrameTracker, frame_alloc};
+
+mod page_table;
+use page_table::{PageTable, PTEFlags};
+pub use page_table::{PageTableEntry, translated_byte_buffer};
+
+mod memory_set;
+pub use memory_set::{MemorySet, KERNEL_SPACE, MapPermission};
+pub use memory_set::remap_test;
 
 pub fn init() {
     heap_allocator::init_heap();
-    heap_allocator::heap_test();
     frame_allocator::init_frame_allocator();
-    frame_allocator::frame_allocator_test();
+    KERNEL_SPACE.exclusive_access().activate();
 }
